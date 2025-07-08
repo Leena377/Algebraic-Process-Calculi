@@ -1,0 +1,30 @@
+# Scala/Java build and cache folders
+/out/
+/target/
+/.bloop/
+/.metals/
+/.ammonite/
+/.idea/
+/.vscode/
+*.class
+*.log
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+# SBT
+/.ivy2/
+/.sbt/
+/.coursier/
+# Docker
+*.pid
+# OS
+.DS_Store
+# Editor
+*.iml
+*.ipr
+*.iws
+# Misc
+*.bak 
+.bsp/
+.scala-build/

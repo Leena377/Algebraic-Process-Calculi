@@ -1,0 +1,7 @@
+.metals
+.bsp
+.scala-build
+.bloop
+.idea
+.vscode
+*.iml
