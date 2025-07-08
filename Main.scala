@@ -33,40 +33,30 @@ object Main extends Application {
   // Spawn the buffer process in parallel.
   spawn < Buffer(putIntChannel, getIntChannel) >
 
-  // Define a simple Producer process that sends numbers.
-  // It sends 10, then 20.
-  def producerInt: Unit = {
-    choice(
-      putIntChannel(10) * { () =>
-        println(">>> Producer: Sent 10")
-        choice(
-          putIntChannel(20) * { () =>
-            println(">>> Producer: Sent 20")
-            () // Explicit Unit value for clarity
-          }
-        )
-      }
-    )
+  // Producer: sends a list of numbers
+  def producerInt(values: List[Int]): Unit = values match {
+    case x :: xs =>
+      println(">>> Producer: Sent " + x)
+      choice(
+        putIntChannel(x) * { () =>
+          producerInt(xs)
+        }
+      )
+    case Nil => ()
   }
 
-  // Define a simple Consumer process that receives and prints numbers.
-  // It expects two numbers.
-  def consumerInt: Unit = {
+  // Consumer: receives two numbers
+  def consumerInt(n: Int): Unit = if (n > 0) {
     choice(
       getIntChannel * { x: Int =>
         println("<<< Consumer: Received " + x)
-        choice(
-          getIntChannel * { y: Int =>
-            println("<<< Consumer: Received " + y)
-            () // Explicit Unit value
-          }
-        )
+        consumerInt(n - 1)
       }
     )
-  }
+  } else ()
 
   // Spawn the producer and consumer in parallel.
-  spawn < producerInt | consumerInt >
+  spawn < producerInt(List(10, 20)) | consumerInt(2) >
 
   // Give the concurrent processes some time to execute and interact.
   // Without this, the application might exit before all output is printed.
