@@ -20,5 +20,5 @@ COPY . /app
 # 4. Verify at build time that the files are present
 RUN ls -la /app
 
-# 5. Default command: compile and run Hello.scala
-CMD ["sh","-c","echo '🔨 Compiling…' && scalac Main.scala && echo '✅ Compilation finished — now running…' &&scala Main"]
+# 5. Default command: compile and run Hello.scalaemaphore
+CMD ["sh","-c","echo '🔨 Compiling…' && scalac twoPlaceBufferSimplifiedImpl.scala && echo '✅ Compilation finished — now running…' &&scala twoPlaceBufferSimplifiedImpl"]
